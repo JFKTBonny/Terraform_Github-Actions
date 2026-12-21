@@ -15,9 +15,14 @@ variable "environment" {
 }
 
 variable "type" {
-  description = "Type INGRESS or EGRESS"
+  description = "Type ingress or egress"
   type        = string
-  default     = "INGRESS"
+  default     = "ingress"
+
+  validation {
+    condition     = contains(["ingress", "egress"], var.type)
+    error_message = "type must be \"ingress\" or \"egress\" (lowercase)."
+  }
 }
 
 variable "from_port" {
@@ -40,12 +45,3 @@ variable "cidr_blocks" {
   description = "CIDR Blocks to allow traffic to in case of egress/from in case of ingress"
   type        = list(string)
 }
-
-
-
-
-
-
-
-
-

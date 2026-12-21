@@ -4,7 +4,9 @@
 # .tfstate files
 *.tfstate
 *.tfstate.*
-*.terraform.*
+
+# Generated per CI run (see .github/workflows/infra.yaml)
+infra/app.auto.tfvars
 
 # *.pem files ignore all *.pem files to avoid accidental commits
 **.pem
